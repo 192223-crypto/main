@@ -7,7 +7,7 @@ body{font-family:sans-serif;background:#0A0A0A;color:#eee;padding:16px}
 button,input{font-size:16px;padding:10px;border-radius:10px;border:0;margin:4px 0;width:100%}
 pre{white-space:pre-wrap;font-size:12px;color:#9ad}
 </style></head><body>
-<h3>Тест локальной модели v3</h3>
+<h3>Тест локальной модели v4</h3>
 <div id="status">Страница загрузилась, проверяю…</div>
 <pre id="log"></pre>
 <button id="go">Загрузить модель</button>
@@ -39,23 +39,24 @@ async function ping(url) {
 }
 log("--- проверка сайтов ---");
 await Promise.all([
-  ping("https://esm.run/"),
-  ping("https://esm.sh/"),
-  ping("https://huggingface.co/"),
-  ping("https://raw.githubusercontent.com/")
+  ping("https://cdn.jsdelivr.net/"),
+  ping("https://fastly.jsdelivr.net/"),
+  ping("https://unpkg.com/"),
+  ping("https://cdnjs.cloudflare.com/"),
+  ping("https://huggingface.co/")
 ]);
 log("--- загрузка библиотеки ---");
 
 const urls = [
-  "https://esm.run/@mlc-ai/web-llm@0.2.85",
   "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.85/+esm",
-  "https://esm.sh/@mlc-ai/web-llm@0.2.85"
+  "https://fastly.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.85/+esm",
+  "https://unpkg.com/@mlc-ai/web-llm@0.2.85?module"
 ];
 let webllm = null;
 for (const u of urls) {
   try {
     log("Пробую: " + u);
-    webllm = await withTimeout(import(u), 25000);
+    webllm = await withTimeout(import(u), 20000);
     log("Библиотека загружена");
     break;
   } catch (e) { log("Не вышло: " + e.message); }
